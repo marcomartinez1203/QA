@@ -1,0 +1,10 @@
+Metadata-Version: 2.1
+Name: pyquality
+Version: 1.0.0
+Summary: Sistema de Análisis de Calidad de Software para Python y JavaScript
+Author: PyQuality Team
+Classifier: Development Status :: 4 - Beta
+Classifier: Intended Audience :: Developers
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: MIT License
+Requires-Python: >=3.8

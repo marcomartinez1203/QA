@@ -1,0 +1,37 @@
+{
+  "general": {
+    "max_function_lines": 50,
+    "max_file_lines": 500,
+    "min_name_length": 2,
+    "max_complexity": 10,
+    "duplicate_min_lines": 6
+  },
+  "severity_weights": {
+    "CRITICAL": 10,
+    "HIGH": 5,
+    "MEDIUM": 2,
+    "LOW": 1
+  },
+  "enabled_rules": {
+    "python": [
+      "unused_variables",
+      "function_length",
+      "naming_conventions",
+      "cyclomatic_complexity",
+      "duplicate_code",
+      "security"
+    ],
+    "javascript": [
+      "basic_checks"
+    ]
+  },
+  "ignore_patterns": [
+    "__pycache__",
+    ".git",
+    "node_modules",
+    "venv",
+    ".env",
+    "*.pyc",
+    "*.min.js"
+  ]
+}

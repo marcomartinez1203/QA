@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyQuality - Reporte de Calidad de Software</title>
+    <style>
+        
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface2: #273548;
+            --border: #334155;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+            --radius: 12px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo-icon { font-size: 28px; }
+        .logo-text { font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+        .logo-version {
+            background: var(--accent);
+            color: white;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .header-meta {
+            display: flex;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 13px;
+            flex-wrap: wrap;
+        }
+        /* CONTAINER */
+        .container { max-width: 1400px; margin: 0 auto; padding: 32px 24px; }
+
+        /* SCORE SECTION */
+        .score-section {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+            align-items: start;
+        }
+        .score-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 32px;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        .score-circle {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+        }
+        .score-svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        .score-bg { fill: none; stroke: #1e3a5f; stroke-width: 10; }
+        .score-fg {
+            fill: none;
+            stroke-width: 10;
+            stroke-linecap: round;
+            transition: stroke-dasharray 1s ease;
+        }
+        .score-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+        .score-number { font-size: 30px; font-weight: 800; display: block; }
+        .score-label { font-size: 12px; color: var(--text-muted); }
+        .score-grade { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+        .score-desc { color: var(--text-muted); font-size: 14px; }
+        .score-details { color: var(--text-muted); font-size: 13px; margin-top: 8px; }
+
+        /* STATS GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            border-top: 3px solid var(--card-color, #6366f1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+        .stat-icon { font-size: 24px; margin-bottom: 8px; }
+        .stat-count { font-size: 32px; font-weight: 800; margin-bottom: 4px; }
+        .stat-label { color: var(--text-muted); font-size: 13px; }
+
+        /* SECTION */
+        .section { margin-bottom: 32px; }
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+        }
+        .badge-count {
+            background: var(--accent);
+            color: white;
+            font-size: 13px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* FILTERS */
+        .filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+        .filter-btn.critical.active { background: #7c3aed; border-color: #7c3aed; }
+        .filter-btn.high.active { background: #ef4444; border-color: #ef4444; }
+        .filter-btn.medium.active { background: #f97316; border-color: #f97316; }
+        .filter-btn.low.active { background: #f59e0b; border-color: #f59e0b; }
+
+        /* TABLE */
+        .table-wrapper {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        .issues-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .issues-table thead tr {
+            background: var(--surface2);
+            border-bottom: 2px solid var(--border);
+        }
+        .issues-table th {
+            padding: 12px 16px;
+            text-align: left;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .issues-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        .issues-table tr:last-child td { border-bottom: none; }
+        .issues-table tbody tr:hover { background: var(--surface2); }
+        .issue-row.hidden { display: none; }
+
+        /* BADGES */
+        .severity-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .category-tag {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .filename { color: #60a5fa; font-family: 'Consolas', monospace; font-size: 12px; }
+        .line-num {
+            color: var(--text-muted);
+            font-family: monospace;
+            font-weight: 600;
+            text-align: center;
+        }
+        .issue-message { color: var(--text); margin-bottom: 4px; }
+        .snippet {
+            display: block;
+            background: #0f172a;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            color: #94a3b8;
+            font-family: 'Consolas', monospace;
+            margin-top: 6px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 300px;
+        }
+        .suggestion { color: var(--text-muted); font-size: 12px; max-width: 250px; }
+
+        /* STATUS BADGES */
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .status-critical { background: rgba(124,58,237,0.15); color: #a78bfa; }
+        .status-high { background: rgba(239,68,68,0.15); color: #f87171; }
+        .status-medium { background: rgba(249,115,22,0.15); color: #fb923c; }
+        .status-low { background: rgba(245,158,11,0.15); color: #fbbf24; }
+
+        /* LANGUAGE CARDS */
+        .lang-grid { display: flex; gap: 12px; flex-wrap: wrap; }
+        .lang-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 160px;
+        }
+        .lang-icon { font-size: 24px; }
+        .lang-name { font-weight: 600; }
+        .lang-count { font-weight: 700; margin-left: auto; }
+
+        /* FILES GRID */
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 8px;
+        }
+        .file-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #60a5fa;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 48px;
+            color: #10b981;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            margin-top: 32px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .score-section { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .score-card { flex-direction: column; text-align: center; }
+            .issues-table { font-size: 11px; }
+            .suggestion { display: none; }
+        }
+        
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">PyQuality</span>
+                <span class="logo-version">v1.0</span>
+            </div>
+            <div class="header-meta">
+                <span>📁 examples/sample_project</span>
+                <span>🕒 2026-04-12 21:57:45</span>
+                <span>⏱️ 0.02s</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- SCORE PRINCIPAL -->
+        <section class="score-section">
+            <div class="score-card">
+                <div class="score-circle" style="--score-color: #f97316; --score: 50.3">
+                    <svg class="score-svg" viewBox="0 0 120 120">
+                        <circle class="score-bg" cx="60" cy="60" r="54" />
+                        <circle class="score-fg" cx="60" cy="60" r="54"
+                            stroke="#f97316"
+                            stroke-dasharray="171 339" />
+                    </svg>
+                    <div class="score-value">
+                        <span class="score-number" style="color:#f97316">50</span>
+                        <span class="score-label">/ 100</span>
+                    </div>
+                </div>
+                <div class="score-info">
+                    <div class="score-grade" style="color:#f97316">❌ Deficiente</div>
+                    <div class="score-desc">Score de Calidad</div>
+                    <div class="score-details">
+                        2 archivos · 53 issues
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETAS DE ESTADÍSTICAS -->
+            <div class="stats-grid">
+                
+            <div class="stat-card" style="--card-color: #7c3aed">
+                <div class="stat-icon">🚨</div>
+                <div class="stat-count" style="color:#7c3aed">6</div>
+                <div class="stat-label">Críticos</div>
+            </div>
+
+            <div class="stat-card" style="--card-color: #ef4444">
+                <div class="stat-icon">🔴</div>
+                <div class="stat-count" style="color:#ef4444">4</div>
+                <div class="stat-label">Altos</div>
+            </div>
+
+            <div class="stat-card" style="--card-color: #f97316">
+                <div class="stat-icon">🟠</div>
+                <div class="stat-count" style="color:#f97316">26</div>
+                <div class="stat-label">Medios</div>
+            </div>
+
+            <div class="stat-card" style="--card-color: #f59e0b">
+                <div class="stat-icon">🟡</div>
+                <div class="stat-count" style="color:#f59e0b">17</div>
+                <div class="stat-label">Bajos</div>
+            </div>
+            </div>
+        </section>
+
+        <!-- LENGUAJES -->
+        <section class="section">
+            <h2 class="section-title">📦 Archivos por Lenguaje</h2>
+            <div class="lang-grid">
+                
+            <div class="lang-card" style="border-left: 4px solid #3b82f6">
+                <span class="lang-icon">🐍</span>
+                <span class="lang-name">Python</span>
+                <span class="lang-count" style="color:#3b82f6">1 archivos</span>
+            </div>
+
+            <div class="lang-card" style="border-left: 4px solid #f59e0b">
+                <span class="lang-icon">⚡</span>
+                <span class="lang-name">Javascript</span>
+                <span class="lang-count" style="color:#f59e0b">1 archivos</span>
+            </div>
+            </div>
+        </section>
+
+        <!-- ISSUES - TABLA CON FILTROS -->
+        <section class="section">
+            <h2 class="section-title">🔍 Issues Encontrados
+                <span class="badge-count">53</span>
+            </h2>
+
+            <!-- Filtros -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all" onclick="filterIssues('all', this)">
+                    Todos (53)
+                </button>
+                <button class="filter-btn critical" data-filter="CRITICAL" onclick="filterIssues('CRITICAL', this)">
+                    🚨 Crítico (6)
+                </button>
+                <button class="filter-btn high" data-filter="HIGH" onclick="filterIssues('HIGH', this)">
+                    🔴 Alto (4)
+                </button>
+                <button class="filter-btn medium" data-filter="MEDIUM" onclick="filterIssues('MEDIUM', this)">
+                    🟠 Medio (26)
+                </button>
+                <button class="filter-btn low" data-filter="LOW" onclick="filterIssues('LOW', this)">
+                    🟡 Bajo (17)
+                </button>
+            </div>
+
+            <!-- Tabla -->
+            <div class="table-wrapper">
+                <table class="issues-table" id="issues-table">
+                    <thead>
+                        <tr>
+                            <th>Severidad</th>
+                            <th>Categoría</th>
+                            <th>Archivo</th>
+                            <th>Línea</th>
+                            <th>Descripción</th>
+                            <th>Sugerencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+            <tr class="issue-row" data-severity="CRITICAL">
+                <td>
+                    <span class="severity-badge" style="background:#7c3aed20; color:#7c3aed; border:1px solid #7c3aed40">
+                        🚨 CRITICAL
+                    </span>
+                </td>
+                <td><span class="category-tag">Vulnerabilidad</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">171</td>
+                <td>
+                    <div class="issue-message">Uso de eval() detectado. Puede ejecutar código arbitrario.</div>
+                    <code class="snippet">resultado = eval(formula_usuario)  # VULNERABILIDAD: inyección de código</code>
+                </td>
+                <td class="suggestion">Evita eval() con datos del usuario. Usa ast.literal_eval() para evaluar literales Python seguros, o reemplaza con lógica explícita.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="CRITICAL">
+                <td>
+                    <span class="severity-badge" style="background:#7c3aed20; color:#7c3aed; border:1px solid #7c3aed40">
+                        🚨 CRITICAL
+                    </span>
+                </td>
+                <td><span class="category-tag">Vulnerabilidad</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">18</td>
+                <td>
+                    <div class="issue-message">Posible credencial o secreto hardcodeado en el código fuente: &#x27;PASSWORD = &quot;admin123&quot;...&#x27;</div>
+                    <code class="snippet">DB_PASSWORD = &quot;admin123&quot;</code>
+                </td>
+                <td class="suggestion">Nunca escribas contraseñas o tokens directamente en el código. Usa variables de entorno (os.environ) o un gestor de secretos (dotenv, AWS Secrets Manager, Vault).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="CRITICAL">
+                <td>
+                    <span class="severity-badge" style="background:#7c3aed20; color:#7c3aed; border:1px solid #7c3aed40">
+                        🚨 CRITICAL
+                    </span>
+                </td>
+                <td><span class="category-tag">Vulnerabilidad</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">19</td>
+                <td>
+                    <div class="issue-message">Posible credencial o secreto hardcodeado en el código fuente: &#x27;SECRET_KEY = &quot;my-super-secret-api-key-20...&#x27;</div>
+                    <code class="snippet">API_SECRET_KEY = &quot;my-super-secret-api-key-2024&quot;</code>
+                </td>
+                <td class="suggestion">Nunca escribas contraseñas o tokens directamente en el código. Usa variables de entorno (os.environ) o un gestor de secretos (dotenv, AWS Secrets Manager, Vault).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="CRITICAL">
+                <td>
+                    <span class="severity-badge" style="background:#7c3aed20; color:#7c3aed; border:1px solid #7c3aed40">
+                        🚨 CRITICAL
+                    </span>
+                </td>
+                <td><span class="category-tag">Vulnerabilidad</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">9</td>
+                <td>
+                    <div class="issue-message">Uso de eval() en JavaScript. Extremadamente peligroso.</div>
+                    <code class="snippet">* - eval() peligroso</code>
+                </td>
+                <td class="suggestion">Nunca uses eval() con datos del usuario. Es la causa más común de XSS (Cross-Site Scripting). Refactoriza la lógica para no necesitarlo.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="CRITICAL">
+                <td>
+                    <span class="severity-badge" style="background:#7c3aed20; color:#7c3aed; border:1px solid #7c3aed40">
+                        🚨 CRITICAL
+                    </span>
+                </td>
+                <td><span class="category-tag">Vulnerabilidad</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">39</td>
+                <td>
+                    <div class="issue-message">Uso de eval() en JavaScript. Extremadamente peligroso.</div>
+                    <code class="snippet">// === PROBLEMA: eval() peligroso ===</code>
+                </td>
+                <td class="suggestion">Nunca uses eval() con datos del usuario. Es la causa más común de XSS (Cross-Site Scripting). Refactoriza la lógica para no necesitarlo.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="CRITICAL">
+                <td>
+                    <span class="severity-badge" style="background:#7c3aed20; color:#7c3aed; border:1px solid #7c3aed40">
+                        🚨 CRITICAL
+                    </span>
+                </td>
+                <td><span class="category-tag">Vulnerabilidad</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">42</td>
+                <td>
+                    <div class="issue-message">Uso de eval() en JavaScript. Extremadamente peligroso.</div>
+                    <code class="snippet">var result = eval(userInput);</code>
+                </td>
+                <td class="suggestion">Nunca uses eval() con datos del usuario. Es la causa más común de XSS (Cross-Site Scripting). Refactoriza la lógica para no necesitarlo.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="HIGH">
+                <td>
+                    <span class="severity-badge" style="background:#ef444420; color:#ef4444; border:1px solid #ef444440">
+                        🔴 HIGH
+                    </span>
+                </td>
+                <td><span class="category-tag">Complejidad</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">48</td>
+                <td>
+                    <div class="issue-message">La función &#x27;process_all_data&#x27; tiene una complejidad ciclomática de 18 (máximo recomendado: 10).</div>
+                    <code class="snippet">def process_all_data(data):</code>
+                </td>
+                <td class="suggestion">Refactoriza &#x27;process_all_data&#x27; reduciendo niveles de anidación. Extrae bloques condicionales complejos a funciones auxiliares. Considera el patrón &#x27;guard clauses&#x27; para simplificar la lógica.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="HIGH">
+                <td>
+                    <span class="severity-badge" style="background:#ef444420; color:#ef4444; border:1px solid #ef444440">
+                        🔴 HIGH
+                    </span>
+                </td>
+                <td><span class="category-tag">Complejidad</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">121</td>
+                <td>
+                    <div class="issue-message">La función &#x27;validateForm&#x27; tiene una complejidad ciclomática de 19 (máximo recomendado: 10).</div>
+                    <code class="snippet">def validateForm(firstName, lastName, email, age, country, phone, zipCode):</code>
+                </td>
+                <td class="suggestion">Refactoriza &#x27;validateForm&#x27; reduciendo niveles de anidación. Extrae bloques condicionales complejos a funciones auxiliares. Considera el patrón &#x27;guard clauses&#x27; para simplificar la lógica.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="HIGH">
+                <td>
+                    <span class="severity-badge" style="background:#ef444420; color:#ef4444; border:1px solid #ef444440">
+                        🔴 HIGH
+                    </span>
+                </td>
+                <td><span class="category-tag">Vulnerabilidad</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">179</td>
+                <td>
+                    <div class="issue-message">Uso de subprocess.run con shell=True. Vulnerable a inyección de comandos.</div>
+                    <code class="snippet">subprocess.run(comando, shell=True)  # VULNERABILIDAD: inyección de comandos</code>
+                </td>
+                <td class="suggestion">Usa shell=False (por defecto) y pasa los argumentos como lista: subprocess.run([&#x27;comando&#x27;, &#x27;arg1&#x27;]). Nunca construyas comandos concatenando strings del usuario.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="HIGH">
+                <td>
+                    <span class="severity-badge" style="background:#ef444420; color:#ef4444; border:1px solid #ef444440">
+                        🔴 HIGH
+                    </span>
+                </td>
+                <td><span class="category-tag">Vulnerabilidad</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">51</td>
+                <td>
+                    <div class="issue-message">Asignación directa a innerHTML puede introducir XSS.</div>
+                    <code class="snippet">container.innerHTML = &quot;&lt;h2&gt;&quot; + userData.name + &quot;&lt;/h2&gt;&lt;p&gt;&quot; + userData.bio + &quot;&lt;/p&gt;&quot;;</code>
+                </td>
+                <td class="suggestion">Usa textContent en lugar de innerHTML cuando solo necesites texto. Para HTML dinámico, sanitiza siempre la entrada con DOMPurify.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">48</td>
+                <td>
+                    <div class="issue-message">La función &#x27;process_all_data&#x27; tiene 70 líneas (máximo recomendado: 50).</div>
+                    <code class="snippet">def process_all_data(data):</code>
+                </td>
+                <td class="suggestion">Divide &#x27;process_all_data&#x27; en funciones más pequeñas con responsabilidades únicas (principio SRP). Considera extraer bloques lógicos en funciones auxiliares.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Nomenclatura</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">23</td>
+                <td>
+                    <div class="issue-message">La función &#x27;calculateUserScore&#x27; no sigue la convención snake_case de PEP 8.</div>
+                    
+                </td>
+                <td class="suggestion">Renombra &#x27;calculateUserScore&#x27; a &#x27;calculate_user_score&#x27; para seguir PEP 8.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Nomenclatura</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">121</td>
+                <td>
+                    <div class="issue-message">La función &#x27;validateForm&#x27; no sigue la convención snake_case de PEP 8.</div>
+                    
+                </td>
+                <td class="suggestion">Renombra &#x27;validateForm&#x27; a &#x27;validate_form&#x27; para seguir PEP 8.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Nomenclatura</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">211</td>
+                <td>
+                    <div class="issue-message">La clase &#x27;userManager&#x27; no sigue la convención PascalCase.</div>
+                    
+                </td>
+                <td class="suggestion">Renombra la clase usando PascalCase (ej: &#x27;Usermanager&#x27;).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Nomenclatura</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">217</td>
+                <td>
+                    <div class="issue-message">La función &#x27;AddUser&#x27; no sigue la convención snake_case de PEP 8.</div>
+                    
+                </td>
+                <td class="suggestion">Renombra &#x27;AddUser&#x27; a &#x27;add_user&#x27; para seguir PEP 8.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Nomenclatura</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">220</td>
+                <td>
+                    <div class="issue-message">La función &#x27;GetAllUsers&#x27; no sigue la convención snake_case de PEP 8.</div>
+                    
+                </td>
+                <td class="suggestion">Renombra &#x27;GetAllUsers&#x27; a &#x27;get_all_users&#x27; para seguir PEP 8.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Código Duplicado</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">184</td>
+                <td>
+                    <div class="issue-message">Bloque de 6+ líneas duplicado. Primera ocurrencia: línea 184. Duplicado(s) en: línea 198.</div>
+                    <code class="snippet">    precio = precio_original
+    if años_cliente &gt;= 5:
+        precio = precio * 0.8
+    if precio_o</code>
+                </td>
+                <td class="suggestion">Extrae el bloque duplicado a una función o método reutilizable. El principio DRY (Don&#x27;t Repeat Yourself) recomienda que cada pieza de lógica exista en un único lugar.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Código Duplicado</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">185</td>
+                <td>
+                    <div class="issue-message">Bloque de 6+ líneas duplicado. Primera ocurrencia: línea 185. Duplicado(s) en: línea 199.</div>
+                    <code class="snippet">    if años_cliente &gt;= 5:
+        precio = precio * 0.8
+    if precio_original &gt; 1000:
+        preci</code>
+                </td>
+                <td class="suggestion">Extrae el bloque duplicado a una función o método reutilizable. El principio DRY (Don&#x27;t Repeat Yourself) recomienda que cada pieza de lógica exista en un único lugar.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Código Duplicado</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">186</td>
+                <td>
+                    <div class="issue-message">Bloque de 6+ líneas duplicado. Primera ocurrencia: línea 186. Duplicado(s) en: línea 200.</div>
+                    <code class="snippet">        precio = precio * 0.8
+    if precio_original &gt; 1000:
+        precio = precio * 0.95
+    impu</code>
+                </td>
+                <td class="suggestion">Extrae el bloque duplicado a una función o método reutilizable. El principio DRY (Don&#x27;t Repeat Yourself) recomienda que cada pieza de lógica exista en un único lugar.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Código Duplicado</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">187</td>
+                <td>
+                    <div class="issue-message">Bloque de 6+ líneas duplicado. Primera ocurrencia: línea 187. Duplicado(s) en: línea 201.</div>
+                    <code class="snippet">    if precio_original &gt; 1000:
+        precio = precio * 0.95
+    impuesto = precio * 0.19
+    total</code>
+                </td>
+                <td class="suggestion">Extrae el bloque duplicado a una función o método reutilizable. El principio DRY (Don&#x27;t Repeat Yourself) recomienda que cada pieza de lógica exista en un único lugar.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Código Duplicado</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">188</td>
+                <td>
+                    <div class="issue-message">Bloque de 6+ líneas duplicado. Primera ocurrencia: línea 188. Duplicado(s) en: línea 202.</div>
+                    <code class="snippet">        precio = precio * 0.95
+    impuesto = precio * 0.19
+    total = precio + impuesto
+    costo_</code>
+                </td>
+                <td class="suggestion">Extrae el bloque duplicado a una función o método reutilizable. El principio DRY (Don&#x27;t Repeat Yourself) recomienda que cada pieza de lógica exista en un único lugar.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Código Duplicado</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">189</td>
+                <td>
+                    <div class="issue-message">Bloque de 6+ líneas duplicado. Primera ocurrencia: línea 189. Duplicado(s) en: línea 203.</div>
+                    <code class="snippet">    impuesto = precio * 0.19
+    total = precio + impuesto
+    costo_envio = 15000
+    total_final =</code>
+                </td>
+                <td class="suggestion">Extrae el bloque duplicado a una función o método reutilizable. El principio DRY (Don&#x27;t Repeat Yourself) recomienda que cada pieza de lógica exista en un único lugar.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Código Duplicado</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">190</td>
+                <td>
+                    <div class="issue-message">Bloque de 6+ líneas duplicado. Primera ocurrencia: línea 190. Duplicado(s) en: línea 204.</div>
+                    <code class="snippet">    total = precio + impuesto
+    costo_envio = 15000
+    total_final = total + costo_envio
+    retu</code>
+                </td>
+                <td class="suggestion">Extrae el bloque duplicado a una función o método reutilizable. El principio DRY (Don&#x27;t Repeat Yourself) recomienda que cada pieza de lógica exista en un único lugar.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">7</td>
+                <td>
+                    <div class="issue-message">Uso de &#x27;var&#x27; en lugar de &#x27;let&#x27; o &#x27;const&#x27;.</div>
+                    <code class="snippet">* - Uso de var en lugar de let/const</code>
+                </td>
+                <td class="suggestion">Usa &#x27;const&#x27; para valores que no cambian y &#x27;let&#x27; para variables que se reasignan. &#x27;var&#x27; tiene scoping confuso (función, no bloque).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Bug</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">8</td>
+                <td>
+                    <div class="issue-message">Uso de == (igualdad débil) en lugar de === (igualdad estricta).</div>
+                    <code class="snippet">* - Igualdad débil (== en lugar de ===)</code>
+                </td>
+                <td class="suggestion">Usa === para comparaciones para evitar coerciones de tipo implícitas que pueden producir resultados inesperados (ej: &#x27;0&#x27; == false → true).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">14</td>
+                <td>
+                    <div class="issue-message">Uso de &#x27;var&#x27; en lugar de &#x27;let&#x27; o &#x27;const&#x27;.</div>
+                    <code class="snippet">// === PROBLEMA: var en lugar de const/let ===</code>
+                </td>
+                <td class="suggestion">Usa &#x27;const&#x27; para valores que no cambian y &#x27;let&#x27; para variables que se reasignan. &#x27;var&#x27; tiene scoping confuso (función, no bloque).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">15</td>
+                <td>
+                    <div class="issue-message">Uso de &#x27;var&#x27; en lugar de &#x27;let&#x27; o &#x27;const&#x27;.</div>
+                    <code class="snippet">var userName = &quot;Carlos&quot;;</code>
+                </td>
+                <td class="suggestion">Usa &#x27;const&#x27; para valores que no cambian y &#x27;let&#x27; para variables que se reasignan. &#x27;var&#x27; tiene scoping confuso (función, no bloque).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">16</td>
+                <td>
+                    <div class="issue-message">Uso de &#x27;var&#x27; en lugar de &#x27;let&#x27; o &#x27;const&#x27;.</div>
+                    <code class="snippet">var userAge = 25;</code>
+                </td>
+                <td class="suggestion">Usa &#x27;const&#x27; para valores que no cambian y &#x27;let&#x27; para variables que se reasignan. &#x27;var&#x27; tiene scoping confuso (función, no bloque).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">17</td>
+                <td>
+                    <div class="issue-message">Uso de &#x27;var&#x27; en lugar de &#x27;let&#x27; o &#x27;const&#x27;.</div>
+                    <code class="snippet">var API_URL = &quot;https://api.example.com&quot;;</code>
+                </td>
+                <td class="suggestion">Usa &#x27;const&#x27; para valores que no cambian y &#x27;let&#x27; para variables que se reasignan. &#x27;var&#x27; tiene scoping confuso (función, no bloque).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Bug</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">26</td>
+                <td>
+                    <div class="issue-message">Uso de == (igualdad débil) en lugar de === (igualdad estricta).</div>
+                    <code class="snippet">if (user.age == &quot;18&quot;) {  // == vs ===</code>
+                </td>
+                <td class="suggestion">Usa === para comparaciones para evitar coerciones de tipo implícitas que pueden producir resultados inesperados (ej: &#x27;0&#x27; == false → true).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Bug</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">32</td>
+                <td>
+                    <div class="issue-message">Uso de == (igualdad débil) en lugar de === (igualdad estricta).</div>
+                    <code class="snippet">if (user.role == 1) {  // == vs ===</code>
+                </td>
+                <td class="suggestion">Usa === para comparaciones para evitar coerciones de tipo implícitas que pueden producir resultados inesperados (ej: &#x27;0&#x27; == false → true).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">42</td>
+                <td>
+                    <div class="issue-message">Uso de &#x27;var&#x27; en lugar de &#x27;let&#x27; o &#x27;const&#x27;.</div>
+                    <code class="snippet">var result = eval(userInput);</code>
+                </td>
+                <td class="suggestion">Usa &#x27;const&#x27; para valores que no cambian y &#x27;let&#x27; para variables que se reasignan. &#x27;var&#x27; tiene scoping confuso (función, no bloque).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">49</td>
+                <td>
+                    <div class="issue-message">Uso de &#x27;var&#x27; en lugar de &#x27;let&#x27; o &#x27;const&#x27;.</div>
+                    <code class="snippet">var container = document.getElementById(&quot;profile&quot;);</code>
+                </td>
+                <td class="suggestion">Usa &#x27;const&#x27; para valores que no cambian y &#x27;let&#x27; para variables que se reasignan. &#x27;var&#x27; tiene scoping confuso (función, no bloque).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">65</td>
+                <td>
+                    <div class="issue-message">Uso de &#x27;var&#x27; en lugar de &#x27;let&#x27; o &#x27;const&#x27;.</div>
+                    <code class="snippet">var total = 0;</code>
+                </td>
+                <td class="suggestion">Usa &#x27;const&#x27; para valores que no cambian y &#x27;let&#x27; para variables que se reasignan. &#x27;var&#x27; tiene scoping confuso (función, no bloque).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">66</td>
+                <td>
+                    <div class="issue-message">Uso de &#x27;var&#x27; en lugar de &#x27;let&#x27; o &#x27;const&#x27;.</div>
+                    <code class="snippet">for (var i = 0; i &lt; items.length; i++) {</code>
+                </td>
+                <td class="suggestion">Usa &#x27;const&#x27; para valores que no cambian y &#x27;let&#x27; para variables que se reasignan. &#x27;var&#x27; tiene scoping confuso (función, no bloque).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="MEDIUM">
+                <td>
+                    <span class="severity-badge" style="background:#f9731620; color:#f97316; border:1px solid #f9731640">
+                        🟠 MEDIUM
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">76</td>
+                <td>
+                    <div class="issue-message">Uso de &#x27;var&#x27; en lugar de &#x27;let&#x27; o &#x27;const&#x27;.</div>
+                    <code class="snippet">var serialized = JSON.stringify(data);</code>
+                </td>
+                <td class="suggestion">Usa &#x27;const&#x27; para valores que no cambian y &#x27;let&#x27; para variables que se reasignan. &#x27;var&#x27; tiene scoping confuso (función, no bloque).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">27</td>
+                <td>
+                    <div class="issue-message">La variable &#x27;unused_result&#x27; en la función &#x27;calculateUserScore&#x27; es asignada pero nunca utilizada.</div>
+                    <code class="snippet">unused_result = 42</code>
+                </td>
+                <td class="suggestion">Elimina la variable &#x27;unused_result&#x27; si no la necesitas, o usa &#x27;_&#x27; como prefijo si es intencional (ej: _unused_result).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">bad_code.py</td>
+                <td class="line-num">28</td>
+                <td>
+                    <div class="issue-message">La variable &#x27;temp_value&#x27; en la función &#x27;calculateUserScore&#x27; es asignada pero nunca utilizada.</div>
+                    <code class="snippet">temp_value = &quot;esto nunca se usa&quot;</code>
+                </td>
+                <td class="suggestion">Elimina la variable &#x27;temp_value&#x27; si no la necesitas, o usa &#x27;_&#x27; como prefijo si es intencional (ej: _temp_value).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">20</td>
+                <td>
+                    <div class="issue-message">Uso de console.log encontrado (log de desarrollo).</div>
+                    <code class="snippet">console.log(&quot;Iniciando aplicación...&quot;);</code>
+                </td>
+                <td class="suggestion">Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">21</td>
+                <td>
+                    <div class="issue-message">Uso de console.log encontrado (log de desarrollo).</div>
+                    <code class="snippet">console.log(&quot;Usuario:&quot;, userName);</code>
+                </td>
+                <td class="suggestion">Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">27</td>
+                <td>
+                    <div class="issue-message">Uso de console.log encontrado (log de desarrollo).</div>
+                    <code class="snippet">console.log(&quot;Es mayor de edad&quot;);</code>
+                </td>
+                <td class="suggestion">Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">31</td>
+                <td>
+                    <div class="issue-message">Comentario pendiente encontrado: TODO</div>
+                    <code class="snippet">// TODO: Agregar validación de admin users</code>
+                </td>
+                <td class="suggestion">Resuelve o registra el comentario TODO/FIXME como un issue en tu sistema de tracking antes de hacer merge.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">43</td>
+                <td>
+                    <div class="issue-message">Uso de console.log encontrado (log de desarrollo).</div>
+                    <code class="snippet">console.log(&quot;Resultado:&quot;, result);</code>
+                </td>
+                <td class="suggestion">Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">53</td>
+                <td>
+                    <div class="issue-message">Uso de console.debug encontrado (log de desarrollo).</div>
+                    <code class="snippet">console.debug(&quot;Profile rendered for:&quot;, userData.name);</code>
+                </td>
+                <td class="suggestion">Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">56</td>
+                <td>
+                    <div class="issue-message">Uso de alert/confirm/prompt (APIs bloqueantes del navegador).</div>
+                    <code class="snippet">// === PROBLEMA: alert() bloqueante ===</code>
+                </td>
+                <td class="suggestion">Reemplaza con modales o diálogos custom no bloqueantes para mejor UX (alert() bloquea completamente el thread).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">58</td>
+                <td>
+                    <div class="issue-message">Comentario pendiente encontrado: FIXME</div>
+                    <code class="snippet">// FIXME: Reemplazar con modal custom</code>
+                </td>
+                <td class="suggestion">Resuelve o registra el comentario TODO/FIXME como un issue en tu sistema de tracking antes de hacer merge.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">59</td>
+                <td>
+                    <div class="issue-message">Uso de alert/confirm/prompt (APIs bloqueantes del navegador).</div>
+                    <code class="snippet">alert(&quot;¡Bienvenido, &quot; + name + &quot;!&quot;);</code>
+                </td>
+                <td class="suggestion">Reemplaza con modales o diálogos custom no bloqueantes para mejor UX (alert() bloquea completamente el thread).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">60</td>
+                <td>
+                    <div class="issue-message">Uso de console.warn encontrado (log de desarrollo).</div>
+                    <code class="snippet">console.warn(&quot;Alert mostrado&quot;);</code>
+                </td>
+                <td class="suggestion">Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">63</td>
+                <td>
+                    <div class="issue-message">Comentario pendiente encontrado: HACK</div>
+                    <code class="snippet">// HACK: Solución temporal, refactorizar urgente</code>
+                </td>
+                <td class="suggestion">Resuelve o registra el comentario TODO/FIXME como un issue en tu sistema de tracking antes de hacer merge.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">67</td>
+                <td>
+                    <div class="issue-message">Comentario pendiente encontrado: TODO</div>
+                    <code class="snippet">// TODO: Considerar descuentos</code>
+                </td>
+                <td class="suggestion">Resuelve o registra el comentario TODO/FIXME como un issue en tu sistema de tracking antes de hacer merge.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">70</td>
+                <td>
+                    <div class="issue-message">Uso de console.log encontrado (log de desarrollo).</div>
+                    <code class="snippet">console.log(&quot;Total calculado:&quot;, total);</code>
+                </td>
+                <td class="suggestion">Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">74</td>
+                <td>
+                    <div class="issue-message">Comentario pendiente encontrado: XXX</div>
+                    <code class="snippet">// XXX: Este código es experimental, no usar en producción</code>
+                </td>
+                <td class="suggestion">Resuelve o registra el comentario TODO/FIXME como un issue en tu sistema de tracking antes de hacer merge.</td>
+            </tr>
+
+            <tr class="issue-row" data-severity="LOW">
+                <td>
+                    <span class="severity-badge" style="background:#f59e0b20; color:#f59e0b; border:1px solid #f59e0b40">
+                        🟡 LOW
+                    </span>
+                </td>
+                <td><span class="category-tag">Code Smell</span></td>
+                <td class="filename">sample_script.js</td>
+                <td class="line-num">78</td>
+                <td>
+                    <div class="issue-message">Uso de console.log encontrado (log de desarrollo).</div>
+                    <code class="snippet">console.log(&quot;Guardado:&quot;, key);</code>
+                </td>
+                <td class="suggestion">Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).</td>
+            </tr>
+                    </tbody>
+                </table>
+                
+            </div>
+        </section>
+
+        <!-- RESUMEN POR ARCHIVO -->
+        <section class="section">
+            <h2 class="section-title">📄 Resumen por Archivo</h2>
+            <div class="table-wrapper">
+                <table class="issues-table">
+                    <thead>
+                        <tr>
+                            <th>Archivo</th>
+                            <th>Issues</th>
+                            <th>Crítico</th>
+                            <th>Alto</th>
+                            <th>Medio</th>
+                            <th>Bajo</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+            <tr>
+                <td class="filename">bad_code.py</td>
+                <td><strong>21</strong></td>
+                <td style="color:#7c3aed">3</td>
+                <td style="color:#ef4444">3</td>
+                <td style="color:#f97316">13</td>
+                <td style="color:#f59e0b">2</td>
+                <td><span class="status-badge status-critical">⛔ Crítico</span></td>
+            </tr>
+
+            <tr>
+                <td class="filename">sample_script.js</td>
+                <td><strong>32</strong></td>
+                <td style="color:#7c3aed">3</td>
+                <td style="color:#ef4444">1</td>
+                <td style="color:#f97316">13</td>
+                <td style="color:#f59e0b">15</td>
+                <td><span class="status-badge status-critical">⛔ Crítico</span></td>
+            </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ARCHIVOS ANALIZADOS -->
+        <section class="section">
+            <h2 class="section-title">📋 Archivos Analizados</h2>
+            <div class="files-grid">
+                <div class="file-item">🐍 bad_code.py</div>
+<div class="file-item">⚡ sample_script.js</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>
+            Generado por <strong>PyQuality v1.0</strong> · 
+            2026-04-12 21:57:45 ·
+            Análisis completado en 0.02s
+        </p>
+    </footer>
+
+    <script>
+        
+        function filterIssues(severity, btn) {
+            // Actualizar botones activos
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Filtrar filas
+            document.querySelectorAll('.issue-row').forEach(row => {
+                if (severity === 'all' || row.dataset.severity === severity) {
+                    row.classList.remove('hidden');
+                } else {
+                    row.classList.add('hidden');
+                }
+            });
+        }
+
+        // Animar el score al cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.stat-card');
+            cards.forEach((card, i) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, i * 100);
+            });
+        });
+        
+    </script>
+</body>
+</html>

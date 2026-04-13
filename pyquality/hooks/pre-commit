@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""
+pre-commit - Hook de Git para PyQuality
+========================================
+Ejecuta PyQuality antes de cada commit.
+Si hay issues CRÍTICOS, el commit es rechazado.
+
+Instalación:
+    cp hooks/pre-commit .git/hooks/pre-commit
+    chmod +x .git/hooks/pre-commit  (Linux/Mac)
+
+En Windows: copiar a .git\\hooks\\pre-commit (sin extensión)
+"""
+import subprocess
+import sys
+import os
+
+# Configuración del hook
+MAX_SEVERITY = "HIGH"  # Rechazar commit si hay issues de este nivel o mayor
+PYQUALITY_CMD = ["python", "-m", "pyquality", "analyze"]
+FORMAT = "--format"
+FORMAT_VALUE = "json"
+OUTPUT = "--output"
+OUTPUT_VALUE = "/tmp/pyquality_precommit"
+
+
+def main():
+    print("⚡ PyQuality Pre-commit Hook - Verificando calidad del código...")
+
+    # Obtener archivos modificados en el stage
+    result = subprocess.run(
+        ["git", "diff", "--cached", "--name-only"],
+        capture_output=True, text=True
+    )
+    staged_files = [f for f in result.stdout.strip().split("\n") if f]
+
+    if not staged_files:
+        print("✅ No hay archivos staged. Saltando análisis.")
+        sys.exit(0)
+
+    # Filtrar solo archivos Python y JavaScript
+    target_files = [
+        f for f in staged_files
+        if f.endswith((".py", ".js", ".ts", ".jsx", ".tsx"))
+    ]
+
+    if not target_files:
+        print("✅ No hay archivos de código soportados. Commit permitido.")
+        sys.exit(0)
+
+    print(f"🔍 Analizando {len(target_files)} archivo(s)...")
+
+    # Analizar el directorio actual
+    cmd = PYQUALITY_CMD + [".", FORMAT, FORMAT_VALUE, OUTPUT, OUTPUT_VALUE]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+
+    # Código de salida 2 = issues críticos encontrados
+    if proc.returncode == 2:
+        print("\n🚨 COMMIT RECHAZADO: Se encontraron issues CRÍTICOS.")
+        print("   Ejecuta: python -m pyquality analyze . --format html --open")
+        print("   para ver el reporte completo.\n")
+        sys.exit(1)
+
+    elif proc.returncode == 1:
+        print("❌ Error ejecutando PyQuality. Revisa la instalación.")
+        sys.exit(1)
+
+    else:
+        print("✅ Análisis de calidad superado. Commit permitido.")
+        sys.exit(0)
+
+
+if __name__ == "__main__":
+    main()

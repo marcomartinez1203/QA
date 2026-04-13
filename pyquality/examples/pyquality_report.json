@@ -1,0 +1,557 @@
+{
+  "pyquality_version": "1.0.0",
+  "summary": {
+    "project_path": "examples/sample_project",
+    "total_files": 2,
+    "files_by_language": {
+      "python": 1,
+      "javascript": 1
+    },
+    "total_issues": 53,
+    "by_severity": {
+      "CRITICAL": 6,
+      "HIGH": 4,
+      "MEDIUM": 26,
+      "LOW": 17
+    },
+    "quality_score": 50.3,
+    "duration_seconds": 0.02,
+    "timestamp": "2026-04-12 21:57:45"
+  },
+  "issues": [
+    {
+      "rule_id": "unused_variables",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "La variable 'unused_result' en la función 'calculateUserScore' es asignada pero nunca utilizada.",
+      "filename": "bad_code.py",
+      "line": 27,
+      "suggestion": "Elimina la variable 'unused_result' si no la necesitas, o usa '_' como prefijo si es intencional (ej: _unused_result).",
+      "snippet": "unused_result = 42"
+    },
+    {
+      "rule_id": "unused_variables",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "La variable 'temp_value' en la función 'calculateUserScore' es asignada pero nunca utilizada.",
+      "filename": "bad_code.py",
+      "line": 28,
+      "suggestion": "Elimina la variable 'temp_value' si no la necesitas, o usa '_' como prefijo si es intencional (ej: _temp_value).",
+      "snippet": "temp_value = \"esto nunca se usa\""
+    },
+    {
+      "rule_id": "function_length",
+      "category": "Code Smell",
+      "severity": "MEDIUM",
+      "message": "La función 'process_all_data' tiene 70 líneas (máximo recomendado: 50).",
+      "filename": "bad_code.py",
+      "line": 48,
+      "suggestion": "Divide 'process_all_data' en funciones más pequeñas con responsabilidades únicas (principio SRP). Considera extraer bloques lógicos en funciones auxiliares.",
+      "snippet": "def process_all_data(data):"
+    },
+    {
+      "rule_id": "naming_conventions",
+      "category": "Nomenclatura",
+      "severity": "MEDIUM",
+      "message": "La función 'calculateUserScore' no sigue la convención snake_case de PEP 8.",
+      "filename": "bad_code.py",
+      "line": 23,
+      "suggestion": "Renombra 'calculateUserScore' a 'calculate_user_score' para seguir PEP 8.",
+      "snippet": ""
+    },
+    {
+      "rule_id": "naming_conventions",
+      "category": "Nomenclatura",
+      "severity": "MEDIUM",
+      "message": "La función 'validateForm' no sigue la convención snake_case de PEP 8.",
+      "filename": "bad_code.py",
+      "line": 121,
+      "suggestion": "Renombra 'validateForm' a 'validate_form' para seguir PEP 8.",
+      "snippet": ""
+    },
+    {
+      "rule_id": "naming_conventions",
+      "category": "Nomenclatura",
+      "severity": "MEDIUM",
+      "message": "La clase 'userManager' no sigue la convención PascalCase.",
+      "filename": "bad_code.py",
+      "line": 211,
+      "suggestion": "Renombra la clase usando PascalCase (ej: 'Usermanager').",
+      "snippet": ""
+    },
+    {
+      "rule_id": "naming_conventions",
+      "category": "Nomenclatura",
+      "severity": "MEDIUM",
+      "message": "La función 'AddUser' no sigue la convención snake_case de PEP 8.",
+      "filename": "bad_code.py",
+      "line": 217,
+      "suggestion": "Renombra 'AddUser' a 'add_user' para seguir PEP 8.",
+      "snippet": ""
+    },
+    {
+      "rule_id": "naming_conventions",
+      "category": "Nomenclatura",
+      "severity": "MEDIUM",
+      "message": "La función 'GetAllUsers' no sigue la convención snake_case de PEP 8.",
+      "filename": "bad_code.py",
+      "line": 220,
+      "suggestion": "Renombra 'GetAllUsers' a 'get_all_users' para seguir PEP 8.",
+      "snippet": ""
+    },
+    {
+      "rule_id": "cyclomatic_complexity",
+      "category": "Complejidad",
+      "severity": "HIGH",
+      "message": "La función 'process_all_data' tiene una complejidad ciclomática de 18 (máximo recomendado: 10).",
+      "filename": "bad_code.py",
+      "line": 48,
+      "suggestion": "Refactoriza 'process_all_data' reduciendo niveles de anidación. Extrae bloques condicionales complejos a funciones auxiliares. Considera el patrón 'guard clauses' para simplificar la lógica.",
+      "snippet": "def process_all_data(data):"
+    },
+    {
+      "rule_id": "cyclomatic_complexity",
+      "category": "Complejidad",
+      "severity": "HIGH",
+      "message": "La función 'validateForm' tiene una complejidad ciclomática de 19 (máximo recomendado: 10).",
+      "filename": "bad_code.py",
+      "line": 121,
+      "suggestion": "Refactoriza 'validateForm' reduciendo niveles de anidación. Extrae bloques condicionales complejos a funciones auxiliares. Considera el patrón 'guard clauses' para simplificar la lógica.",
+      "snippet": "def validateForm(firstName, lastName, email, age, country, phone, zipCode):"
+    },
+    {
+      "rule_id": "duplicate_code",
+      "category": "Código Duplicado",
+      "severity": "MEDIUM",
+      "message": "Bloque de 6+ líneas duplicado. Primera ocurrencia: línea 184. Duplicado(s) en: línea 198.",
+      "filename": "bad_code.py",
+      "line": 184,
+      "suggestion": "Extrae el bloque duplicado a una función o método reutilizable. El principio DRY (Don't Repeat Yourself) recomienda que cada pieza de lógica exista en un único lugar.",
+      "snippet": "    precio = precio_original\n    if años_cliente >= 5:\n        precio = precio * 0.8\n    if precio_original > 1000:\n        precio = precio * 0.95\n    impuesto = precio * 0.19"
+    },
+    {
+      "rule_id": "duplicate_code",
+      "category": "Código Duplicado",
+      "severity": "MEDIUM",
+      "message": "Bloque de 6+ líneas duplicado. Primera ocurrencia: línea 185. Duplicado(s) en: línea 199.",
+      "filename": "bad_code.py",
+      "line": 185,
+      "suggestion": "Extrae el bloque duplicado a una función o método reutilizable. El principio DRY (Don't Repeat Yourself) recomienda que cada pieza de lógica exista en un único lugar.",
+      "snippet": "    if años_cliente >= 5:\n        precio = precio * 0.8\n    if precio_original > 1000:\n        precio = precio * 0.95\n    impuesto = precio * 0.19\n    total = precio + impuesto"
+    },
+    {
+      "rule_id": "duplicate_code",
+      "category": "Código Duplicado",
+      "severity": "MEDIUM",
+      "message": "Bloque de 6+ líneas duplicado. Primera ocurrencia: línea 186. Duplicado(s) en: línea 200.",
+      "filename": "bad_code.py",
+      "line": 186,
+      "suggestion": "Extrae el bloque duplicado a una función o método reutilizable. El principio DRY (Don't Repeat Yourself) recomienda que cada pieza de lógica exista en un único lugar.",
+      "snippet": "        precio = precio * 0.8\n    if precio_original > 1000:\n        precio = precio * 0.95\n    impuesto = precio * 0.19\n    total = precio + impuesto\n    costo_envio = 15000"
+    },
+    {
+      "rule_id": "duplicate_code",
+      "category": "Código Duplicado",
+      "severity": "MEDIUM",
+      "message": "Bloque de 6+ líneas duplicado. Primera ocurrencia: línea 187. Duplicado(s) en: línea 201.",
+      "filename": "bad_code.py",
+      "line": 187,
+      "suggestion": "Extrae el bloque duplicado a una función o método reutilizable. El principio DRY (Don't Repeat Yourself) recomienda que cada pieza de lógica exista en un único lugar.",
+      "snippet": "    if precio_original > 1000:\n        precio = precio * 0.95\n    impuesto = precio * 0.19\n    total = precio + impuesto\n    costo_envio = 15000\n    total_final = total + costo_envio"
+    },
+    {
+      "rule_id": "duplicate_code",
+      "category": "Código Duplicado",
+      "severity": "MEDIUM",
+      "message": "Bloque de 6+ líneas duplicado. Primera ocurrencia: línea 188. Duplicado(s) en: línea 202.",
+      "filename": "bad_code.py",
+      "line": 188,
+      "suggestion": "Extrae el bloque duplicado a una función o método reutilizable. El principio DRY (Don't Repeat Yourself) recomienda que cada pieza de lógica exista en un único lugar.",
+      "snippet": "        precio = precio * 0.95\n    impuesto = precio * 0.19\n    total = precio + impuesto\n    costo_envio = 15000\n    total_final = total + costo_envio\n    return round(total_final, 2)"
+    },
+    {
+      "rule_id": "duplicate_code",
+      "category": "Código Duplicado",
+      "severity": "MEDIUM",
+      "message": "Bloque de 6+ líneas duplicado. Primera ocurrencia: línea 189. Duplicado(s) en: línea 203.",
+      "filename": "bad_code.py",
+      "line": 189,
+      "suggestion": "Extrae el bloque duplicado a una función o método reutilizable. El principio DRY (Don't Repeat Yourself) recomienda que cada pieza de lógica exista en un único lugar.",
+      "snippet": "    impuesto = precio * 0.19\n    total = precio + impuesto\n    costo_envio = 15000\n    total_final = total + costo_envio\n    return round(total_final, 2)\n"
+    },
+    {
+      "rule_id": "duplicate_code",
+      "category": "Código Duplicado",
+      "severity": "MEDIUM",
+      "message": "Bloque de 6+ líneas duplicado. Primera ocurrencia: línea 190. Duplicado(s) en: línea 204.",
+      "filename": "bad_code.py",
+      "line": 190,
+      "suggestion": "Extrae el bloque duplicado a una función o método reutilizable. El principio DRY (Don't Repeat Yourself) recomienda que cada pieza de lógica exista en un único lugar.",
+      "snippet": "    total = precio + impuesto\n    costo_envio = 15000\n    total_final = total + costo_envio\n    return round(total_final, 2)\n\n"
+    },
+    {
+      "rule_id": "security",
+      "category": "Vulnerabilidad",
+      "severity": "CRITICAL",
+      "message": "Uso de eval() detectado. Puede ejecutar código arbitrario.",
+      "filename": "bad_code.py",
+      "line": 171,
+      "suggestion": "Evita eval() con datos del usuario. Usa ast.literal_eval() para evaluar literales Python seguros, o reemplaza con lógica explícita.",
+      "snippet": "resultado = eval(formula_usuario)  # VULNERABILIDAD: inyección de código"
+    },
+    {
+      "rule_id": "security",
+      "category": "Vulnerabilidad",
+      "severity": "HIGH",
+      "message": "Uso de subprocess.run con shell=True. Vulnerable a inyección de comandos.",
+      "filename": "bad_code.py",
+      "line": 179,
+      "suggestion": "Usa shell=False (por defecto) y pasa los argumentos como lista: subprocess.run(['comando', 'arg1']). Nunca construyas comandos concatenando strings del usuario.",
+      "snippet": "subprocess.run(comando, shell=True)  # VULNERABILIDAD: inyección de comandos"
+    },
+    {
+      "rule_id": "security",
+      "category": "Vulnerabilidad",
+      "severity": "CRITICAL",
+      "message": "Posible credencial o secreto hardcodeado en el código fuente: 'PASSWORD = \"admin123\"...'",
+      "filename": "bad_code.py",
+      "line": 18,
+      "suggestion": "Nunca escribas contraseñas o tokens directamente en el código. Usa variables de entorno (os.environ) o un gestor de secretos (dotenv, AWS Secrets Manager, Vault).",
+      "snippet": "DB_PASSWORD = \"admin123\""
+    },
+    {
+      "rule_id": "security",
+      "category": "Vulnerabilidad",
+      "severity": "CRITICAL",
+      "message": "Posible credencial o secreto hardcodeado en el código fuente: 'SECRET_KEY = \"my-super-secret-api-key-20...'",
+      "filename": "bad_code.py",
+      "line": 19,
+      "suggestion": "Nunca escribas contraseñas o tokens directamente en el código. Usa variables de entorno (os.environ) o un gestor de secretos (dotenv, AWS Secrets Manager, Vault).",
+      "snippet": "API_SECRET_KEY = \"my-super-secret-api-key-2024\""
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "MEDIUM",
+      "message": "Uso de 'var' en lugar de 'let' o 'const'.",
+      "filename": "sample_script.js",
+      "line": 7,
+      "suggestion": "Usa 'const' para valores que no cambian y 'let' para variables que se reasignan. 'var' tiene scoping confuso (función, no bloque).",
+      "snippet": "* - Uso de var en lugar de let/const"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Bug",
+      "severity": "MEDIUM",
+      "message": "Uso de == (igualdad débil) en lugar de === (igualdad estricta).",
+      "filename": "sample_script.js",
+      "line": 8,
+      "suggestion": "Usa === para comparaciones para evitar coerciones de tipo implícitas que pueden producir resultados inesperados (ej: '0' == false → true).",
+      "snippet": "* - Igualdad débil (== en lugar de ===)"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Vulnerabilidad",
+      "severity": "CRITICAL",
+      "message": "Uso de eval() en JavaScript. Extremadamente peligroso.",
+      "filename": "sample_script.js",
+      "line": 9,
+      "suggestion": "Nunca uses eval() con datos del usuario. Es la causa más común de XSS (Cross-Site Scripting). Refactoriza la lógica para no necesitarlo.",
+      "snippet": "* - eval() peligroso"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "MEDIUM",
+      "message": "Uso de 'var' en lugar de 'let' o 'const'.",
+      "filename": "sample_script.js",
+      "line": 14,
+      "suggestion": "Usa 'const' para valores que no cambian y 'let' para variables que se reasignan. 'var' tiene scoping confuso (función, no bloque).",
+      "snippet": "// === PROBLEMA: var en lugar de const/let ==="
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "MEDIUM",
+      "message": "Uso de 'var' en lugar de 'let' o 'const'.",
+      "filename": "sample_script.js",
+      "line": 15,
+      "suggestion": "Usa 'const' para valores que no cambian y 'let' para variables que se reasignan. 'var' tiene scoping confuso (función, no bloque).",
+      "snippet": "var userName = \"Carlos\";"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "MEDIUM",
+      "message": "Uso de 'var' en lugar de 'let' o 'const'.",
+      "filename": "sample_script.js",
+      "line": 16,
+      "suggestion": "Usa 'const' para valores que no cambian y 'let' para variables que se reasignan. 'var' tiene scoping confuso (función, no bloque).",
+      "snippet": "var userAge = 25;"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "MEDIUM",
+      "message": "Uso de 'var' en lugar de 'let' o 'const'.",
+      "filename": "sample_script.js",
+      "line": 17,
+      "suggestion": "Usa 'const' para valores que no cambian y 'let' para variables que se reasignan. 'var' tiene scoping confuso (función, no bloque).",
+      "snippet": "var API_URL = \"https://api.example.com\";"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "Uso de console.log encontrado (log de desarrollo).",
+      "filename": "sample_script.js",
+      "line": 20,
+      "suggestion": "Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).",
+      "snippet": "console.log(\"Iniciando aplicación...\");"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "Uso de console.log encontrado (log de desarrollo).",
+      "filename": "sample_script.js",
+      "line": 21,
+      "suggestion": "Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).",
+      "snippet": "console.log(\"Usuario:\", userName);"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Bug",
+      "severity": "MEDIUM",
+      "message": "Uso de == (igualdad débil) en lugar de === (igualdad estricta).",
+      "filename": "sample_script.js",
+      "line": 26,
+      "suggestion": "Usa === para comparaciones para evitar coerciones de tipo implícitas que pueden producir resultados inesperados (ej: '0' == false → true).",
+      "snippet": "if (user.age == \"18\") {  // == vs ==="
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "Uso de console.log encontrado (log de desarrollo).",
+      "filename": "sample_script.js",
+      "line": 27,
+      "suggestion": "Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).",
+      "snippet": "console.log(\"Es mayor de edad\");"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "Comentario pendiente encontrado: TODO",
+      "filename": "sample_script.js",
+      "line": 31,
+      "suggestion": "Resuelve o registra el comentario TODO/FIXME como un issue en tu sistema de tracking antes de hacer merge.",
+      "snippet": "// TODO: Agregar validación de admin users"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Bug",
+      "severity": "MEDIUM",
+      "message": "Uso de == (igualdad débil) en lugar de === (igualdad estricta).",
+      "filename": "sample_script.js",
+      "line": 32,
+      "suggestion": "Usa === para comparaciones para evitar coerciones de tipo implícitas que pueden producir resultados inesperados (ej: '0' == false → true).",
+      "snippet": "if (user.role == 1) {  // == vs ==="
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Vulnerabilidad",
+      "severity": "CRITICAL",
+      "message": "Uso de eval() en JavaScript. Extremadamente peligroso.",
+      "filename": "sample_script.js",
+      "line": 39,
+      "suggestion": "Nunca uses eval() con datos del usuario. Es la causa más común de XSS (Cross-Site Scripting). Refactoriza la lógica para no necesitarlo.",
+      "snippet": "// === PROBLEMA: eval() peligroso ==="
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "MEDIUM",
+      "message": "Uso de 'var' en lugar de 'let' o 'const'.",
+      "filename": "sample_script.js",
+      "line": 42,
+      "suggestion": "Usa 'const' para valores que no cambian y 'let' para variables que se reasignan. 'var' tiene scoping confuso (función, no bloque).",
+      "snippet": "var result = eval(userInput);"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Vulnerabilidad",
+      "severity": "CRITICAL",
+      "message": "Uso de eval() en JavaScript. Extremadamente peligroso.",
+      "filename": "sample_script.js",
+      "line": 42,
+      "suggestion": "Nunca uses eval() con datos del usuario. Es la causa más común de XSS (Cross-Site Scripting). Refactoriza la lógica para no necesitarlo.",
+      "snippet": "var result = eval(userInput);"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "Uso de console.log encontrado (log de desarrollo).",
+      "filename": "sample_script.js",
+      "line": 43,
+      "suggestion": "Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).",
+      "snippet": "console.log(\"Resultado:\", result);"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "MEDIUM",
+      "message": "Uso de 'var' en lugar de 'let' o 'const'.",
+      "filename": "sample_script.js",
+      "line": 49,
+      "suggestion": "Usa 'const' para valores que no cambian y 'let' para variables que se reasignan. 'var' tiene scoping confuso (función, no bloque).",
+      "snippet": "var container = document.getElementById(\"profile\");"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Vulnerabilidad",
+      "severity": "HIGH",
+      "message": "Asignación directa a innerHTML puede introducir XSS.",
+      "filename": "sample_script.js",
+      "line": 51,
+      "suggestion": "Usa textContent en lugar de innerHTML cuando solo necesites texto. Para HTML dinámico, sanitiza siempre la entrada con DOMPurify.",
+      "snippet": "container.innerHTML = \"<h2>\" + userData.name + \"</h2><p>\" + userData.bio + \"</p>\";"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "Uso de console.debug encontrado (log de desarrollo).",
+      "filename": "sample_script.js",
+      "line": 53,
+      "suggestion": "Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).",
+      "snippet": "console.debug(\"Profile rendered for:\", userData.name);"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "Uso de alert/confirm/prompt (APIs bloqueantes del navegador).",
+      "filename": "sample_script.js",
+      "line": 56,
+      "suggestion": "Reemplaza con modales o diálogos custom no bloqueantes para mejor UX (alert() bloquea completamente el thread).",
+      "snippet": "// === PROBLEMA: alert() bloqueante ==="
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "Comentario pendiente encontrado: FIXME",
+      "filename": "sample_script.js",
+      "line": 58,
+      "suggestion": "Resuelve o registra el comentario TODO/FIXME como un issue en tu sistema de tracking antes de hacer merge.",
+      "snippet": "// FIXME: Reemplazar con modal custom"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "Uso de alert/confirm/prompt (APIs bloqueantes del navegador).",
+      "filename": "sample_script.js",
+      "line": 59,
+      "suggestion": "Reemplaza con modales o diálogos custom no bloqueantes para mejor UX (alert() bloquea completamente el thread).",
+      "snippet": "alert(\"¡Bienvenido, \" + name + \"!\");"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "Uso de console.warn encontrado (log de desarrollo).",
+      "filename": "sample_script.js",
+      "line": 60,
+      "suggestion": "Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).",
+      "snippet": "console.warn(\"Alert mostrado\");"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "Comentario pendiente encontrado: HACK",
+      "filename": "sample_script.js",
+      "line": 63,
+      "suggestion": "Resuelve o registra el comentario TODO/FIXME como un issue en tu sistema de tracking antes de hacer merge.",
+      "snippet": "// HACK: Solución temporal, refactorizar urgente"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "MEDIUM",
+      "message": "Uso de 'var' en lugar de 'let' o 'const'.",
+      "filename": "sample_script.js",
+      "line": 65,
+      "suggestion": "Usa 'const' para valores que no cambian y 'let' para variables que se reasignan. 'var' tiene scoping confuso (función, no bloque).",
+      "snippet": "var total = 0;"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "MEDIUM",
+      "message": "Uso de 'var' en lugar de 'let' o 'const'.",
+      "filename": "sample_script.js",
+      "line": 66,
+      "suggestion": "Usa 'const' para valores que no cambian y 'let' para variables que se reasignan. 'var' tiene scoping confuso (función, no bloque).",
+      "snippet": "for (var i = 0; i < items.length; i++) {"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "Comentario pendiente encontrado: TODO",
+      "filename": "sample_script.js",
+      "line": 67,
+      "suggestion": "Resuelve o registra el comentario TODO/FIXME como un issue en tu sistema de tracking antes de hacer merge.",
+      "snippet": "// TODO: Considerar descuentos"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "Uso de console.log encontrado (log de desarrollo).",
+      "filename": "sample_script.js",
+      "line": 70,
+      "suggestion": "Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).",
+      "snippet": "console.log(\"Total calculado:\", total);"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "Comentario pendiente encontrado: XXX",
+      "filename": "sample_script.js",
+      "line": 74,
+      "suggestion": "Resuelve o registra el comentario TODO/FIXME como un issue en tu sistema de tracking antes de hacer merge.",
+      "snippet": "// XXX: Este código es experimental, no usar en producción"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "MEDIUM",
+      "message": "Uso de 'var' en lugar de 'let' o 'const'.",
+      "filename": "sample_script.js",
+      "line": 76,
+      "suggestion": "Usa 'const' para valores que no cambian y 'let' para variables que se reasignan. 'var' tiene scoping confuso (función, no bloque).",
+      "snippet": "var serialized = JSON.stringify(data);"
+    },
+    {
+      "rule_id": "js_basic_checks",
+      "category": "Code Smell",
+      "severity": "LOW",
+      "message": "Uso de console.log encontrado (log de desarrollo).",
+      "filename": "sample_script.js",
+      "line": 78,
+      "suggestion": "Elimina los console.log antes de ir a producción. Usa una librería de logging apropiada (winston, pino).",
+      "snippet": "console.log(\"Guardado:\", key);"
+    }
+  ],
+  "files_analyzed": [
+    "bad_code.py",
+    "sample_script.js"
+  ]
+}
